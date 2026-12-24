@@ -1,0 +1,13 @@
+[package]
+name = "cambridge"
+description = "Use an Android phone as a 1080p webcam on Linux (v4l2loopback)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+cambridge-proto = { path = "../proto" }
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+libc = "0.2"
+openh264 = "0.9"

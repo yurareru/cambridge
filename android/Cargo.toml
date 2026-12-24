@@ -1,0 +1,28 @@
+[package]
+name = "cambridge-android"
+description = "CamBridge Android app: camera -> GL (rotate/crop) -> hardware H.264 -> TCP, with an egui UI"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "cambridge"
+crate-type = ["cdylib", "rlib"]
+
+# Geometry, settings and the UI layout are plain Rust and unit-tested on the
+# host (`cargo test -p cambridge-android`); everything else is Android-only.
+[dependencies]
+cambridge-proto = { path = "../proto" }
+egui = { version = "0.38", default-features = false, features = ["default_fonts"] }
+
+[target.'cfg(target_os = "android")'.dependencies]
+android-activity = { version = "0.6", features = ["native-activity"] }
+android_logger = "0.15"
+anyhow = "1"
+egui_glow = { version = "0.38", default-features = false }
+glow = "0.17"
+jni = "0.21"
+libc = "0.2"
+log = "0.4"
+ndk = "0.9"
+ndk-sys = { version = "0.6", features = ["media", "nativewindow"] }

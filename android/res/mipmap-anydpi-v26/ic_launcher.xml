@@ -1,0 +1,12 @@
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/launcher_background" />
+    <foreground>
+        <!-- Offset the artwork's uneven transparent margins inside the launcher mask. -->
+        <inset
+            android:drawable="@drawable/bridge"
+            android:insetLeft="20%"
+            android:insetRight="20%"
+            android:insetTop="18%"
+            android:insetBottom="22%" />
+    </foreground>
+</adaptive-icon>
